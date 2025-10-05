@@ -6,7 +6,6 @@ local Workspace = game:GetService("Workspace")
 local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
-local CORRECT_KEY = "stealing"
 
 local BRAINROT_DATABASE = {
     ["Strawberry Elephant"] = {rarity = "OG", earn = 250000000000},
@@ -22,7 +21,7 @@ local BRAINROT_DATABASE = {
     ["La Extinct Grande"] = {rarity = "Secret", earn = 23500000000},
     ["Nuclearo Dinossauro"] = {rarity = "Secret", earn = 15000000000},
     ["La Grande Combinasion"] = {rarity = "Secret", earn = 10000000000},
-    ["Dragon Cannelloni"] = {rarity = "Secret", earn = 100000000000},
+    ["Dragon Cannelloni"] = {rarity = "Secret", earn = 100000000},
     ["Los Combinasionas"] = {rarity = "Secret", earn = 63700000},
     ["Karkerkar Kurkur"] = {rarity = "Secret (admin)", earn = 2400000},
     ["Los Hotspotsitos"] = {rarity = "Secret", earn = 20000000},
@@ -49,9 +48,9 @@ local BRAINROT_DATABASE = {
     ["Toiletto Focaccino"] = {rarity = "Brainrot God", earn = 270000},
     ["La Vacca Saturno Saturnita"] = {rarity = "Secret", earn = 250000},
     ["Piccione Macchina"] = {rarity = "Brainrot God", earn = 225000},
-    ["Bombardini Tortini"] = {rarity = "Brainrot God Taco Tuesday", earn = 225000},
+    ["Bombardini Tortinii"] = {rarity = "Brainrot God Taco Tuesday", earn = 225000},
     ["Las Sis"] = {rarity = "Secret", earn = 17500000},
-    ["Chimpanzini Spiderini"] = {rarity = "Secret", earn = 325000},
+    ["La Vacca Staturno Saturnita"] = {rarity = "Secret", earn = 250000},
     ["Extinct Tralalero"] = {rarity = "Secret", earn = 450000},
     ["Extinct Matteo"] = {rarity = "Secret", earn = 625000},
     ["La Karkerkar Combinasion"] = {rarity = "Secret", earn = 700000},
@@ -68,13 +67,13 @@ local BRAINROT_DATABASE = {
     ["Matteo"] = {rarity = "Brainrot God", earn = 50000},
     ["Tralalero Tralala"] = {rarity = "Brainrot God", earn = 50000},
     ["Los Orcalitos"] = {rarity = "Brainrot God", earn = 235000},
-    ["Tralalta Tralala"] = {rarity = "Brainrot God", earn = 100000},
+    ["Tralita Tralala"] = {rarity = "Brainrot God", earn = 100000},
     ["Urubini Flameguini"] = {rarity = "Brainrot God", earn = 150000},
     ["Los Bombinitos"] = {rarity = "Brainrot God", earn = 220000},
     ["Tipi Topi Taco"] = {rarity = "Brainrot God", earn = 75000},
     ["Extinct Ballerina"] = {rarity = "Brainrot God", earn = 125000},
     ["Gattito Tacoto"] = {rarity = "Brainrot God", earn = 160000},
-    ["Pakrhat mamat"] = {rarity = "Brainrot God", earn = 215000},
+    ["Pakrahmat mamat"] = {rarity = "Brainrot God", earn = 215000},
     ["Tractoro Dinosauro"] = {rarity = "Brainrot God", earn = 230000},
     ["Los Tipi Tacos"] = {rarity = "Brainrot God", earn = 260000},
     ["Trippi Troppi Troppa Trippa"] = {rarity = "Brainrot God", earn = 175000},
@@ -98,7 +97,8 @@ local BRAINROT_DATABASE = {
     ["Frigo Camelo"] = {rarity = "Mythic", earn = 1400},
     ["Ganganzelli Trulala"] = {rarity = "Mythic", earn = 9000},
     ["Te Te Te Sahur"] = {rarity = "Mythic", earn = 9500},
-    ["Tracoducotulu Delapeladusz"] = {rarity = "Mythic", earn = 12000},
+    ["Tracoducotulu Delapeladus tuz"] = {rarity = "Mythic", earn = 12000},
+    ["Lerule rulerule"] = {rarity = "Mythic", earn = 8700},
     ["Carloo"] = {rarity = "Mythic Admin Lucky Block", earn = 13500},
     ["Avocadorilla"] = {rarity = "Mythic", earn = 7500},
     ["Tob Tobi Tobi"] = {rarity = "Mythic", earn = 8500},
@@ -111,6 +111,9 @@ local BRAINROT_DATABASE = {
     ["Ballerina Cappuccina"] = {rarity = "Legendary", earn = 500},
     ["Chimpazini Bananini"] = {rarity = "Legendary", earn = 300},
     ["Burbaloni Loliloli"] = {rarity = "Legendary", earn = 200},
+    ["Cocosini Mama"] = {rarity = "Legendary", earn = 1200},
+    ["Sigma Boy"] = {rarity = "Legendary", earn = 1300},
+    ["Pi Pi Watermelon"] = {rarity = "Legendary", earn = 1300},
     ["Salamino Penguino"] = {rarity = "Epic", earn = 250},
     ["Avocadini Guffo"] = {rarity = "Epic", earn = 225},
     ["Brri Brri Bicus Dicus Bombicus"] = {rarity = "Epic", earn = 175},
@@ -129,6 +132,7 @@ local BRAINROT_DATABASE = {
     ["Bandito Bobritto"] = {rarity = "Rare", earn = 35},
     ["Gangster Footera"] = {rarity = "Rare", earn = 30},
     ["Trippi Troppi"] = {rarity = "Rare", earn = 15},
+    ["Pipi Avocado"] = {rarity = "Rare", earn = 70},
     ["Pipi Kiwi"] = {rarity = "Common", earn = 13},
     ["Svinina Bombardino"] = {rarity = "Common", earn = 10},
     ["Talpa Di Fero"] = {rarity = "Common", earn = 9},
@@ -136,6 +140,27 @@ local BRAINROT_DATABASE = {
     ["Tim Cheese"] = {rarity = "Common", earn = 5},
     ["Lirili Larila"] = {rarity = "Common", earn = 3},
     ["Noobini Pizzanini"] = {rarity = "Common", earn = 1},
+    ["Pipi Corni"] = {rarity = "Common", earn = 14},
+    ["Racooni Jandelini"] = {rarity = "Common", earn = 12},
+}
+
+local GEAR_ITEMS = {
+    "Slap", "Speed Coil", "Trap", "Iron Slap", "Gravity Coil", "Bee Launcher",
+    "Gold Slap", "Coil Combo", "Rage Table", "Emerald Slap", "Grapple Gun",
+    "Diamond Slap", "Taser", "Invisibility Cloak", "Boogie Bomb", "Ruby Slap",
+    "Medusa's Head", "Dark Matter Slap", "Web Slinger", "Flame Slap",
+    "Quantum Cloner", "All-Seeing Sentry", "Nuclear Slap", "Rainbowrath Sword",
+    "Galaxy Slap", "Laser Cape", "Glitch Slap", "Body Swap Potion",
+    "Splatter Slap", "Paintball Gun", "Heart Balloon", "Magnet",
+    "Jumpscare Megaphone", "Gummy Slap", "Subspace Mine", "Heatseeker", "Alien Slap"
+}
+
+local MUTATION_MULTIPLIERS = {
+    ["Gold"] = 2,
+    ["Diamond"] = 3,
+    ["Candy"] = 4,
+    ["Rainbow"] = 5,
+    ["Yin Yang"] = 7.5
 }
 
 local settings = {
@@ -145,283 +170,897 @@ local settings = {
     noclipSteal = false,
     infiniteJump = false,
     webslingerAimbot = false,
-    autogrind = false,
-    selectedBrainrot = "None"
+    autoBuy = false,
+    selectedBrainrot = "Strawberry Elephant"
 }
 
-local connections = {}
-local noclipPlatform = nil
+local detectionConnection = nil
+local timerESPConnection = nil
+local playerESPConnection = nil
+local noclipConnection = nil
+local infiniteJumpConnection = nil
+local webslingerConnection = nil
+local autoBuyConnection = nil
+local currentTween = nil
 local brainrotDisplayFrame = nil
 local timerESPLabels = {}
 local playerESPBoxes = {}
 local highlightedBrainrots = {}
 local brainrotBillboards = {}
-local autogrindTween = nil
+local notificationQueue = {}
+local isShowingNotification = false
+local noclipPlatform = nil
 
-local function showNotification(text)
-    local screenGui = player:FindFirstChild("PlayerGui"):FindFirstChild("MoonwareUI")
-    if not screenGui then return end
-    
-    local notif = Instance.new("Frame")
-    notif.Size = UDim2.new(0, 300, 0, 60)
-    notif.Position = UDim2.new(1, -320, 1, 20)
-    notif.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-    notif.BorderSizePixel = 0
-    notif.Parent = screenGui
-    
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 10)
-    corner.Parent = notif
-    
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(255, 215, 0)
-    stroke.Thickness = 2
-    stroke.Parent = notif
-    
-    local title = Instance.new("TextLabel")
-    title.Size = UDim2.new(1, -20, 0, 20)
-    title.Position = UDim2.new(0, 10, 0, 5)
-    title.BackgroundTransparency = 1
-    title.Text = "Moonware"
-    title.TextColor3 = Color3.fromRGB(255, 215, 0)
-    title.TextSize = 14
-    title.Font = Enum.Font.GothamBold
-    title.TextXAlignment = Enum.TextXAlignment.Left
-    title.Parent = notif
-    
-    local message = Instance.new("TextLabel")
-    message.Size = UDim2.new(1, -20, 0, 30)
-    message.Position = UDim2.new(0, 10, 0, 25)
-    message.BackgroundTransparency = 1
-    message.Text = text
-    message.TextColor3 = Color3.fromRGB(255, 255, 255)
-    message.TextSize = 12
-    message.Font = Enum.Font.Gotham
-    message.TextXAlignment = Enum.TextXAlignment.Left
-    message.TextWrapped = true
-    message.Parent = notif
-    
-    notif:TweenPosition(UDim2.new(1, -320, 1, -80), "Out", "Quad", 0.5, true)
-    wait(3)
-    notif:TweenPosition(UDim2.new(1, -320, 1, 20), "In", "Quad", 0.5, true)
-    wait(0.5)
-    notif:Destroy()
+local function showCustomNotification(text)
+    table.insert(notificationQueue, text)
+    if isShowingNotification then return end
+    isShowingNotification = true
+    spawn(function()
+        while #notificationQueue > 0 do
+            local message = table.remove(notificationQueue, 1)
+            local screenGui = player:FindFirstChild("PlayerGui"):FindFirstChild("MoonwareUI")
+            if not screenGui then return end
+            local notifFrame = Instance.new("Frame")
+            notifFrame.Size = UDim2.new(0, 300, 0, 60)
+            notifFrame.Position = UDim2.new(1, -320, 1, 20)
+            notifFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+            notifFrame.BorderSizePixel = 0
+            notifFrame.Parent = screenGui
+            local notifCorner = Instance.new("UICorner")
+            notifCorner.CornerRadius = UDim.new(0, 10)
+            notifCorner.Parent = notifFrame
+            local notifStroke = Instance.new("UIStroke")
+            notifStroke.Color = Color3.fromRGB(255, 215, 0)
+            notifStroke.Thickness = 2
+            notifStroke.Parent = notifFrame
+            local notifTitle = Instance.new("TextLabel")
+            notifTitle.Size = UDim2.new(1, -20, 0, 20)
+            notifTitle.Position = UDim2.new(0, 10, 0, 5)
+            notifTitle.BackgroundTransparency = 1
+            notifTitle.Text = "Moonware"
+            notifTitle.TextColor3 = Color3.fromRGB(255, 215, 0)
+            notifTitle.TextSize = 14
+            notifTitle.Font = Enum.Font.GothamBold
+            notifTitle.TextXAlignment = Enum.TextXAlignment.Left
+            notifTitle.Parent = notifFrame
+            local notifText = Instance.new("TextLabel")
+            notifText.Size = UDim2.new(1, -20, 0, 30)
+            notifText.Position = UDim2.new(0, 10, 0, 25)
+            notifText.BackgroundTransparency = 1
+            notifText.Text = message
+            notifText.TextColor3 = Color3.fromRGB(255, 255, 255)
+            notifText.TextSize = 12
+            notifText.Font = Enum.Font.Gotham
+            notifText.TextXAlignment = Enum.TextXAlignment.Left
+            notifText.TextWrapped = true
+            notifText.Parent = notifFrame
+            notifFrame:TweenPosition(UDim2.new(1, -320, 1, -80), "Out", "Quad", 0.5, true)
+            wait(3)
+            notifFrame:TweenPosition(UDim2.new(1, -320, 1, 20), "In", "Quad", 0.5, true)
+            wait(0.5)
+            notifFrame:Destroy()
+        end
+        isShowingNotification = false
+    end)
 end
 
 local function formatNumber(num)
-    if num >= 1e12 then return string.format("%.1fT", num / 1e12)
-    elseif num >= 1e9 then return string.format("%.1fB", num / 1e9)
-    elseif num >= 1e6 then return string.format("%.1fM", num / 1e6)
-    elseif num >= 1e3 then return string.format("%.1fk", num / 1e3)
-    else return tostring(num) end
+    if num >= 1000000000000 then
+        return string.format("%.1fT", num / 1000000000000)
+    elseif num >= 1000000000 then
+        return string.format("%.1fB", num / 1000000000)
+    elseif num >= 1000000 then
+        return string.format("%.1fM", num / 1000000)
+    elseif num >= 1000 then
+        return string.format("%.1fk", num / 1000)
+    else
+        return tostring(num)
+    end
 end
 
-local function findBrainrotModel(brainrotName)
+local function clearHighlights()
+    for _, highlight in pairs(highlightedBrainrots) do
+        if highlight and highlight.Parent then
+            highlight:Destroy()
+        end
+    end
+    highlightedBrainrots = {}
+    for _, billboard in pairs(brainrotBillboards) do
+        if billboard and billboard.Parent then
+            billboard:Destroy()
+        end
+    end
+    brainrotBillboards = {}
+end
+
+local function clearTimerESP()
+    for _, label in pairs(timerESPLabels) do
+        if label and label.Parent then
+            label:Destroy()
+        end
+    end
+    timerESPLabels = {}
+end
+
+local function clearPlayerESP()
+    for _, box in pairs(playerESPBoxes) do
+        if box and box.Parent then
+            box:Destroy()
+        end
+    end
+    playerESPBoxes = {}
+end
+
+local function getBrainrotMutationMultiplier(brainrotModel)
+    local multiplier = 1
+    local mutationSurfaces = brainrotModel:FindFirstChild("MutationSurfaces")
+    if mutationSurfaces then
+        for mutationName, mult in pairs(MUTATION_MULTIPLIERS) do
+            if mutationSurfaces:FindFirstChild(mutationName) then
+                multiplier = multiplier * mult
+            end
+        end
+    end
+    return multiplier
+end
+
+local function getActualBrainrotEarning(brainrotModel, baseEarning)
+    local multiplier = getBrainrotMutationMultiplier(brainrotModel)
+    return baseEarning * multiplier
+end
+
+local function createBrainrotLabel(brainrotModel, brainrotName, earning, rarity)
+    for _, child in pairs(brainrotModel:GetChildren()) do
+        if child:IsA("BillboardGui") and child.Name == "MoonwareBrainrotLabel" then
+            child:Destroy()
+        end
+    end
+    local billboardGui = Instance.new("BillboardGui")
+    billboardGui.Name = "MoonwareBrainrotLabel"
+    billboardGui.Size = UDim2.new(0, 200, 0, 70)
+    billboardGui.StudsOffset = Vector3.new(0, 3, 0)
+    billboardGui.AlwaysOnTop = true
+    billboardGui.Parent = brainrotModel
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Size = UDim2.new(1, 0, 0.33, 0)
+    nameLabel.Position = UDim2.new(0, 0, 0, 0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = brainrotName
+    nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    nameLabel.TextSize = 16
+    nameLabel.Font = Enum.Font.GothamBold
+    nameLabel.TextStrokeTransparency = 0.5
+    nameLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    nameLabel.Parent = billboardGui
+    local earningLabel = Instance.new("TextLabel")
+    earningLabel.Size = UDim2.new(1, 0, 0.33, 0)
+    earningLabel.Position = UDim2.new(0, 0, 0.33, 0)
+    earningLabel.BackgroundTransparency = 1
+    earningLabel.Text = "$" .. formatNumber(earning) .. "/s"
+    earningLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    earningLabel.TextSize = 18
+    earningLabel.Font = Enum.Font.GothamBold
+    earningLabel.TextStrokeTransparency = 0.5
+    earningLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    earningLabel.Parent = billboardGui
+    local rarityLabel = Instance.new("TextLabel")
+    rarityLabel.Size = UDim2.new(1, 0, 0.33, 0)
+    rarityLabel.Position = UDim2.new(0, 0, 0.66, 0)
+    rarityLabel.BackgroundTransparency = 1
+    rarityLabel.Text = rarity
+    rarityLabel.TextSize = 14
+    rarityLabel.Font = Enum.Font.GothamBold
+    rarityLabel.TextStrokeTransparency = 0.5
+    rarityLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    rarityLabel.Parent = billboardGui
+    if rarity == "OG" then
+        rarityLabel.TextColor3 = Color3.fromRGB(255, 20, 147)
+    elseif rarity:find("Secret") then
+        rarityLabel.TextColor3 = Color3.fromRGB(255, 0, 255)
+    elseif rarity:find("Brainrot God") then
+        rarityLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
+    elseif rarity:find("Mythic") then
+        rarityLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+    elseif rarity == "Legendary" then
+        rarityLabel.TextColor3 = Color3.fromRGB(150, 0, 255)
+    elseif rarity == "Epic" then
+        rarityLabel.TextColor3 = Color3.fromRGB(0, 150, 255)
+    elseif rarity == "Rare" then
+        rarityLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    else
+        rarityLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    end
+    table.insert(brainrotBillboards, billboardGui)
+    return billboardGui
+end
+
+local function highlightBrainrot(brainrotModel, rarity)
+    for _, child in pairs(brainrotModel:GetChildren()) do
+        if child:IsA("Highlight") then
+            child:Destroy()
+        end
+    end
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "MoonwareHighlight"
+    highlight.Adornee = brainrotModel
+    highlight.FillTransparency = 0.5
+    highlight.OutlineTransparency = 0
+    if rarity == "OG" then
+        highlight.FillColor = Color3.fromRGB(255, 20, 147)
+        highlight.OutlineColor = Color3.fromRGB(255, 20, 147)
+    elseif rarity:find("Secret") then
+        highlight.FillColor = Color3.fromRGB(255, 0, 255)
+        highlight.OutlineColor = Color3.fromRGB(255, 0, 255)
+    elseif rarity:find("Brainrot God") then
+        highlight.FillColor = Color3.fromRGB(255, 215, 0)
+        highlight.OutlineColor = Color3.fromRGB(255, 215, 0)
+    elseif rarity:find("Mythic") then
+        highlight.FillColor = Color3.fromRGB(255, 0, 0)
+        highlight.OutlineColor = Color3.fromRGB(255, 0, 0)
+    elseif rarity == "Legendary" then
+        highlight.FillColor = Color3.fromRGB(150, 0, 255)
+        highlight.OutlineColor = Color3.fromRGB(150, 0, 255)
+    elseif rarity == "Epic" then
+        highlight.FillColor = Color3.fromRGB(0, 150, 255)
+        highlight.OutlineColor = Color3.fromRGB(0, 150, 255)
+    elseif rarity == "Rare" then
+        highlight.FillColor = Color3.fromRGB(0, 255, 0)
+        highlight.OutlineColor = Color3.fromRGB(0, 255, 0)
+    else
+        highlight.FillColor = Color3.fromRGB(200, 200, 200)
+        highlight.OutlineColor = Color3.fromRGB(200, 200, 200)
+    end
+    highlight.Parent = brainrotModel
+    table.insert(highlightedBrainrots, highlight)
+    return highlight
+end
+
+local function findBestBrainrotInWorkspace()
+    local bestBrainrot = nil
+    local bestEarning = 0
+    local bestDistance = math.huge
+    local plots = Workspace:FindFirstChild("Plots")
+    if not plots then return nil end
+    for _, base in pairs(plots:GetChildren()) do
+        for _, obj in pairs(base:GetDescendants()) do
+            if obj:IsA("Model") then
+                local objName = obj.Name
+                for brainrotName, data in pairs(BRAINROT_DATABASE) do
+                    if objName == brainrotName then
+                        local character = player.Character
+                        if character and character:FindFirstChild("HumanoidRootPart") then
+                            local targetPos = nil
+                            if obj:FindFirstChild("HumanoidRootPart") then
+                                targetPos = obj.HumanoidRootPart.Position
+                            elseif obj.PrimaryPart then
+                                targetPos = obj.PrimaryPart.Position
+                            else
+                                local anyPart = obj:FindFirstChildWhichIsA("BasePart", true)
+                                if anyPart then
+                                    targetPos = anyPart.Position
+                                end
+                            end
+                            if targetPos then
+                                local distance = (character.HumanoidRootPart.Position - targetPos).Magnitude
+                                local actualEarning = getActualBrainrotEarning(obj, data.earn)
+                                if actualEarning > bestEarning or (actualEarning == bestEarning and distance < bestDistance) then
+                                    bestBrainrot = {
+                                        name = brainrotName,
+                                        earning = actualEarning,
+                                        rarity = data.rarity,
+                                        distance = distance,
+                                        position = targetPos,
+                                        object = obj
+                                    }
+                                    bestEarning = actualEarning
+                                    if actualEarning > bestEarning then
+                                        bestDistance = math.huge
+                                    end
+                                    bestDistance = distance
+                                end
+                            end
+                        end
+                        break
+                    end
+                end
+            end
+        end
+    end
+    if bestBrainrot then
+        highlightBrainrot(bestBrainrot.object, bestBrainrot.rarity)
+        createBrainrotLabel(bestBrainrot.object = obj
+                                    }
+                                    bestEarning = actualEarning
+                                    if actualEarning > bestEarning then
+                                        bestDistance = math.huge
+                                    end
+                                    bestDistance = distance
+                                end
+                            end
+                        end
+                        break
+                    end
+                end
+            end
+        end
+    end
+    if bestBrainrot then
+        highlightBrainrot(bestBrainrot.object, bestBrainrot.rarity)
+        createBrainrotLabel(bestBrainrot.object, bestBrainrot.name, bestBrainrot.earning, bestBrainrot.rarity)
+    end
+    return bestBrainrot
+end
+
+local function findSpecificBrainrot(brainrotName)
     local plots = Workspace:FindFirstChild("Plots")
     if not plots then return nil end
     
     for _, base in pairs(plots:GetChildren()) do
         for _, obj in pairs(base:GetDescendants()) do
             if obj:IsA("Model") and obj.Name == brainrotName then
-                return obj
+                local targetPos = nil
+                if obj:FindFirstChild("HumanoidRootPart") then
+                    targetPos = obj.HumanoidRootPart.Position
+                elseif obj.PrimaryPart then
+                    targetPos = obj.PrimaryPart.Position
+                else
+                    local anyPart = obj:FindFirstChildWhichIsA("BasePart", true)
+                    if anyPart then
+                        targetPos = anyPart.Position
+                    end
+                end
+                
+                if targetPos then
+                    return {
+                        object = obj,
+                        position = targetPos,
+                        name = brainrotName
+                    }
+                end
             end
         end
     end
     return nil
 end
 
-local function getBrainrotPosition(brainrotModel)
-    if brainrotModel:FindFirstChild("HumanoidRootPart") then
-        return brainrotModel.HumanoidRootPart.Position
-    elseif brainrotModel.PrimaryPart then
-        return brainrotModel.PrimaryPart.Position
-    else
-        local part = brainrotModel:FindFirstChildWhichIsA("BasePart", true)
-        if part then return part.Position end
+local function tweenToBrainrot(brainrotData)
+    local character = player.Character
+    if not character or not character:FindFirstChild("HumanoidRootPart") then return end
+    
+    if currentTween then
+        currentTween:Cancel()
     end
-    return nil
+    
+    local hrp = character.HumanoidRootPart
+    local distance = (hrp.Position - brainrotData.position).Magnitude
+    local speed = 100
+    local duration = distance / speed
+    
+    local tweenInfo = TweenInfo.new(duration, Enum.EasingStyle.Linear)
+    currentTween = TweenService:Create(hrp, tweenInfo, {CFrame = CFrame.new(brainrotData.position)})
+    currentTween:Play()
+    
+    return currentTween
 end
 
-local function createKeySystem()
-    local keyGui = Instance.new("ScreenGui")
-    keyGui.Name = "MoonwareKeySystem"
-    keyGui.ResetOnSpawn = false
-    keyGui.Parent = player:WaitForChild("PlayerGui")
+local function startAutoBuy()
+    if autoBuyConnection then return end
     
-    local blur = Instance.new("BlurEffect")
-    blur.Size = 20
-    blur.Parent = game:GetService("Lighting")
-    
-    local frame = Instance.new("Frame")
-    frame.Size = UDim2.new(0, 400, 0, 250)
-    frame.Position = UDim2.new(0.5, -200, 0.5, -125)
-    frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-    frame.BorderSizePixel = 0
-    frame.Parent = keyGui
-    
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 15)
-    corner.Parent = frame
-    
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(255, 215, 0)
-    stroke.Thickness = 3
-    stroke.Parent = frame
-    
-    local closeBtn = Instance.new("TextButton")
-    closeBtn.Size = UDim2.new(0, 35, 0, 35)
-    closeBtn.Position = UDim2.new(1, -42, 0, 7)
-    closeBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
-    closeBtn.Text = "X"
-    closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    closeBtn.TextSize = 18
-    closeBtn.Font = Enum.Font.GothamBold
-    closeBtn.Parent = frame
-    
-    local closeBtnCorner = Instance.new("UICorner")
-    closeBtnCorner.CornerRadius = UDim.new(0, 8)
-    closeBtnCorner.Parent = closeBtn
-    
-    local title = Instance.new("TextLabel")
-    title.Size = UDim2.new(1, 0, 0, 50)
-    title.Position = UDim2.new(0, 0, 0, 15)
-    title.BackgroundTransparency = 1
-    title.Text = "Moonware"
-    title.TextColor3 = Color3.fromRGB(255, 215, 0)
-    title.TextSize = 24
-    title.Font = Enum.Font.GothamBlack
-    title.Parent = frame
-    
-    local subtitle = Instance.new("TextLabel")
-    subtitle.Size = UDim2.new(1, -20, 0, 30)
-    subtitle.Position = UDim2.new(0, 10, 0, 65)
-    subtitle.BackgroundTransparency = 1
-    subtitle.Text = 'Click "Get Key" button to get your key!'
-    subtitle.TextColor3 = Color3.fromRGB(200, 200, 200)
-    subtitle.TextSize = 14
-    subtitle.Font = Enum.Font.Gotham
-    subtitle.TextWrapped = true
-    subtitle.Parent = frame
-    
-    local keyInput = Instance.new("TextBox")
-    keyInput.Size = UDim2.new(0, 360, 0, 40)
-    keyInput.Position = UDim2.new(0.5, -180, 0, 105)
-    keyInput.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-    keyInput.PlaceholderText = "Enter key"
-    keyInput.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
-    keyInput.Text = ""
-    keyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
-    keyInput.TextSize = 15
-    keyInput.Font = Enum.Font.Gotham
-    keyInput.Parent = frame
-    
-    local keyInputCorner = Instance.new("UICorner")
-    keyInputCorner.CornerRadius = UDim.new(0, 10)
-    keyInputCorner.Parent = keyInput
-    
-    local getKeyBtn = Instance.new("TextButton")
-    getKeyBtn.Size = UDim2.new(0, 170, 0, 40)
-    getKeyBtn.Position = UDim2.new(0, 20, 0, 160)
-    getKeyBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
-    getKeyBtn.Text = "Get Key"
-    getKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    getKeyBtn.TextSize = 16
-    getKeyBtn.Font = Enum.Font.GothamBold
-    getKeyBtn.Parent = frame
-    
-    local getKeyCorner = Instance.new("UICorner")
-    getKeyCorner.CornerRadius = UDim.new(0, 10)
-    getKeyCorner.Parent = getKeyBtn
-    
-    local discordBtn = Instance.new("TextButton")
-    discordBtn.Size = UDim2.new(0, 170, 0, 40)
-    discordBtn.Position = UDim2.new(1, -190, 0, 160)
-    discordBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
-    discordBtn.Text = "Discord"
-    discordBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    discordBtn.TextSize = 16
-    discordBtn.Font = Enum.Font.GothamBold
-    discordBtn.Parent = frame
-    
-    local discordCorner = Instance.new("UICorner")
-    discordCorner.CornerRadius = UDim.new(0, 10)
-    discordCorner.Parent = discordBtn
-    
-    local submitBtn = Instance.new("TextButton")
-    submitBtn.Size = UDim2.new(0, 360, 0, 40)
-    submitBtn.Position = UDim2.new(0.5, -180, 0, 210)
-    submitBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
-    submitBtn.Text = "Submit Key"
-    submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    submitBtn.TextSize = 16
-    submitBtn.Font = Enum.Font.GothamBold
-    submitBtn.Parent = frame
-    
-    local submitCorner = Instance.new("UICorner")
-    submitCorner.CornerRadius = UDim.new(0, 10)
-    submitCorner.Parent = submitBtn
-    
-    closeBtn.MouseButton1Click:Connect(function()
-        keyGui:Destroy()
-        blur:Destroy()
-    end)
-    
-    getKeyBtn.MouseButton1Click:Connect(function()
-        if setclipboard then
-            setclipboard("https://moonwarescripts.blogspot.com/2025/10/moonware-key-system.html")
-            subtitle.Text = "Link copied to clipboard!"
-        else
-            subtitle.Text = "Visit: moonwarescripts.blogspot.com"
+    autoBuyConnection = RunService.Heartbeat:Connect(function()
+        if not settings.autoBuy then return end
+        
+        local brainrotData = findSpecificBrainrot(settings.selectedBrainrot)
+        if brainrotData then
+            local character = player.Character
+            if character and character:FindFirstChild("HumanoidRootPart") then
+                local distance = (character.HumanoidRootPart.Position - brainrotData.position).Magnitude
+                
+                if distance > 10 then
+                    tweenToBrainrot(brainrotData)
+                else
+                    -- Attempt to buy
+                    local clickDetector = brainrotData.object:FindFirstChildWhichIsA("ClickDetector", true)
+                    if clickDetector then
+                        fireclickdetector(clickDetector)
+                    end
+                end
+            end
         end
     end)
     
-    discordBtn.MouseButton1Click:Connect(function()
-        if setclipboard then
-            setclipboard("https://discord.gg/4J6Dyp9T7g")
-            subtitle.Text = "Discord link copied!"
-        else
-            subtitle.Text = "Visit: discord.gg/4J6Dyp9T7g"
-        end
-    end)
-    
-    submitBtn.MouseButton1Click:Connect(function()
-        if keyInput.Text:lower() == CORRECT_KEY:lower() then
-            keyGui:Destroy()
-            blur:Destroy()
-            createMainUI()
-        else
-            subtitle.Text = "Invalid key! Try again."
-            subtitle.TextColor3 = Color3.fromRGB(255, 100, 100)
-            wait(2)
-            subtitle.Text = 'Click "Get Key" button to get your key!'
-            subtitle.TextColor3 = Color3.fromRGB(200, 200, 200)
-        end
-    end)
+    showCustomNotification("AutoBuy enabled for " .. settings.selectedBrainrot)
 end
 
-function createMainUI()
+local function stopAutoBuy()
+    if autoBuyConnection then
+        autoBuyConnection:Disconnect()
+        autoBuyConnection = nil
+    end
+    
+    if currentTween then
+        currentTween:Cancel()
+        currentTween = nil
+    end
+    
+    showCustomNotification("AutoBuy disabled")
+end
+
+local function startNoclipSteal()
+    if noclipConnection then return end
+    
+    local character = player.Character
+    if not character then return end
+    
+    noclipPlatform = Instance.new("Part")
+    noclipPlatform.Size = Vector3.new(6, 0.5, 6)
+    noclipPlatform.BrickColor = BrickColor.new("Deep orange")
+    noclipPlatform.Material = Enum.Material.Neon
+    noclipPlatform.Anchored = true
+    noclipPlatform.CanCollide = true
+    noclipPlatform.Parent = workspace
+    
+    for _, part in pairs(character:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.CanCollide = false
+        end
+    end
+    
+    noclipConnection = RunService.Heartbeat:Connect(function()
+        if character and character:FindFirstChild("HumanoidRootPart") then
+            local hrp = character.HumanoidRootPart
+            noclipPlatform.Position = hrp.Position - Vector3.new(0, 3.5, 0)
+            hrp.Velocity = Vector3.new(hrp.Velocity.X, 20, hrp.Velocity.Z)
+        end
+    end)
+    
+    showCustomNotification("Noclip Steal enabled")
+end
+
+local function stopNoclipSteal()
+    if noclipConnection then
+        noclipConnection:Disconnect()
+        noclipConnection = nil
+    end
+    
+    if noclipPlatform then
+        noclipPlatform:Destroy()
+        noclipPlatform = nil
+    end
+    
+    local character = player.Character
+    if character then
+        for _, part in pairs(character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = true
+            end
+        end
+    end
+    
+    showCustomNotification("Noclip Steal disabled")
+end
+
+local function startInfiniteJump()
+    local character = player.Character
+    if not character then return end
+    
+    local humanoid = character:FindFirstChild("Humanoid")
+    if not humanoid then return end
+    
+    humanoid.Health = math.huge
+    humanoid.MaxHealth = math.huge
+    
+    infiniteJumpConnection = UserInputService.JumpRequest:Connect(function()
+        if settings.infiniteJump and humanoid then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end)
+    
+    showCustomNotification("Infinite Jump + Godmode enabled")
+end
+
+local function stopInfiniteJump()
+    if infiniteJumpConnection then
+        infiniteJumpConnection:Disconnect()
+        infiniteJumpConnection = nil
+    end
+    
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.MaxHealth = 100
+            humanoid.Health = 100
+        end
+    end
+    
+    showCustomNotification("Infinite Jump + Godmode disabled")
+end
+
+local function getNearestPlayer()
+    local character = player.Character
+    if not character or not character:FindFirstChild("HumanoidRootPart") then return nil end
+    
+    local hrp = character.HumanoidRootPart
+    local nearestPlayer = nil
+    local shortestDistance = math.huge
+    
+    for _, otherPlayer in pairs(Players:GetPlayers()) do
+        if otherPlayer ~= player and otherPlayer.Character then
+            local otherHrp = otherPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if otherHrp then
+                local distance = (hrp.Position - otherHrp.Position).Magnitude
+                if distance < shortestDistance then
+                    shortestDistance = distance
+                    nearestPlayer = otherPlayer
+                end
+            end
+        end
+    end
+    
+    return nearestPlayer
+end
+
+local function startWebslingerAimbot()
+    webslingerConnection = UserInputService.InputBegan:Connect(function(input, gameProcessed)
+        if gameProcessed then return end
+        if not settings.webslingerAimbot then return end
+        
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            local character = player.Character
+            if not character then return end
+            
+            local tool = character:FindFirstChildOfClass("Tool")
+            if tool and (tool.Name == "Web Slinger" or tool.Name:find("Web")) then
+                local targetPlayer = getNearestPlayer()
+                if targetPlayer and targetPlayer.Character then
+                    local targetHrp = targetPlayer.Character:FindFirstChild("HumanoidRootPart")
+                    if targetHrp then
+                        local args = {targetHrp}
+                        tool:Activate()
+                    end
+                end
+            end
+        end
+    end)
+    
+    showCustomNotification("Web Slinger Aimbot enabled")
+end
+
+local function stopWebslingerAimbot()
+    if webslingerConnection then
+        webslingerConnection:Disconnect()
+        webslingerConnection = nil
+    end
+    
+    showCustomNotification("Web Slinger Aimbot disabled")
+end
+
+local function updateBrainrotDisplay()
+    if not settings.detectBrainrots or not brainrotDisplayFrame then return end
+    clearHighlights()
+    local bestBrainrot = findBestBrainrotInWorkspace()
+    if bestBrainrot then
+        local nameLabel = brainrotDisplayFrame:FindFirstChild("NameLabel")
+        local earningLabel = brainrotDisplayFrame:FindFirstChild("EarningLabel")
+        local rarityLabel = brainrotDisplayFrame:FindFirstChild("RarityLabel")
+        if nameLabel then
+            nameLabel.Text = bestBrainrot.name
+            nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        end
+        if earningLabel then
+            earningLabel.Text = "$" .. formatNumber(bestBrainrot.earning) .. "/s"
+            earningLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+        end
+        if rarityLabel then
+            rarityLabel.Text = bestBrainrot.rarity
+            if bestBrainrot.rarity == "OG" then
+                rarityLabel.TextColor3 = Color3.fromRGB(255, 20, 147)
+            elseif bestBrainrot.rarity:find("Secret") then
+                rarityLabel.TextColor3 = Color3.fromRGB(255, 0, 255)
+            elseif bestBrainrot.rarity:find("Brainrot God") then
+                rarityLabel.TextColor3 = Color3.fromRGB(255, 215, 0)
+            elseif bestBrainrot.rarity:find("Mythic") then
+                rarityLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+            elseif bestBrainrot.rarity == "Legendary" then
+                rarityLabel.TextColor3 = Color3.fromRGB(150, 0, 255)
+            elseif bestBrainrot.rarity == "Epic" then
+                rarityLabel.TextColor3 = Color3.fromRGB(0, 150, 255)
+            elseif bestBrainrot.rarity == "Rare" then
+                rarityLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+            else
+                rarityLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+            end
+        end
+    else
+        local nameLabel = brainrotDisplayFrame:FindFirstChild("NameLabel")
+        local earningLabel = brainrotDisplayFrame:FindFirstChild("EarningLabel")
+        local rarityLabel = brainrotDisplayFrame:FindFirstChild("RarityLabel")
+        if nameLabel then
+            nameLabel.Text = "No brainrots detected"
+            nameLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+        end
+        if earningLabel then
+            earningLabel.Text = ""
+        end
+        if rarityLabel then
+            rarityLabel.Text = ""
+        end
+    end
+end
+
+local function startBrainrotDetection()
+    if detectionConnection then
+        detectionConnection:Disconnect()
+    end
+    detectionConnection = RunService.Heartbeat:Connect(function()
+        updateBrainrotDisplay()
+    end)
+    showCustomNotification("Brainrot detection enabled")
+end
+
+local function stopBrainrotDetection()
+    if detectionConnection then
+        detectionConnection:Disconnect()
+        detectionConnection = nil
+    end
+    clearHighlights()
+    if brainrotDisplayFrame then
+        local nameLabel = brainrotDisplayFrame:FindFirstChild("NameLabel")
+        local earningLabel = brainrotDisplayFrame:FindFirstChild("EarningLabel")
+        local rarityLabel = brainrotDisplayFrame:FindFirstChild("RarityLabel")
+        if nameLabel then
+            nameLabel.Text = "Detection disabled"
+            nameLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+        end
+        if earningLabel then
+            earningLabel.Text = ""
+        end
+        if rarityLabel then
+            rarityLabel.Text = ""
+        end
+    end
+    showCustomNotification("Brainrot detection disabled")
+end
+
+local function createTimerESPLabel(basePart, timerText, isUnlocked)
+    for _, child in pairs(basePart:GetChildren()) do
+        if child:IsA("BillboardGui") and child.Name == "MoonwareTimerESP" then
+            child:Destroy()
+        end
+    end
+    local billboardGui = Instance.new("BillboardGui")
+    billboardGui.Name = "MoonwareTimerESP"
+    billboardGui.Size = UDim2.new(0, 200, 0, 50)
+    billboardGui.StudsOffset = Vector3.new(0, 8, 0)
+    billboardGui.AlwaysOnTop = true
+    billboardGui.Parent = basePart
+    local statusLabel = Instance.new("TextLabel")
+    statusLabel.Size = UDim2.new(1, 0, 1, 0)
+    statusLabel.BackgroundTransparency = 1
+    statusLabel.Text = isUnlocked and "Unlocked" or ("Locked: " .. timerText)
+    statusLabel.TextColor3 = isUnlocked and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(255, 0, 0)
+    statusLabel.TextSize = 18
+    statusLabel.Font = Enum.Font.GothamBold
+    statusLabel.TextStrokeTransparency = 0.5
+    statusLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    statusLabel.Parent = billboardGui
+    table.insert(timerESPLabels, billboardGui)
+    return billboardGui
+end
+
+local function updateTimerESP()
+    if not settings.timerESP then return end
+    clearTimerESP()
+    local plots = Workspace:FindFirstChild("Plots")
+    if not plots then return end
+    for _, base in pairs(plots:GetChildren()) do
+        if base:IsA("Model") then
+            local purchases = base:FindFirstChild("Purchases")
+            if purchases then
+                local plotBlock = purchases:FindFirstChild("PlotBlock")
+                if plotBlock then
+                    local main = plotBlock:FindFirstChild("Main")
+                    if main and main:IsA("BasePart") then
+                        local billboardGui = main:FindFirstChild("BillboardGui")
+                        if billboardGui then
+                            local remainingTime = billboardGui:FindFirstChild("RemainingTime")
+                            if remainingTime and remainingTime:IsA("TextLabel") then
+                                local timerText = remainingTime.Text
+                                local isUnlocked = false
+                                if timerText and timerText ~= "" then
+                                    local hours, minutes, seconds = timerText:match("(%d+):(%d+):(%d+)")
+                                    if hours and minutes and seconds then
+                                        local totalSeconds = tonumber(hours) * 3600 + tonumber(minutes) * 60 + tonumber(seconds)
+                                        if totalSeconds <= 2 then
+                                            isUnlocked = true
+                                        end
+                                    end
+                                    createTimerESPLabel(main, timerText, isUnlocked)
+                                else
+                                    createTimerESPLabel(main, "0:00:00", true)
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+local function startTimerESP()
+    if timerESPConnection then
+        timerESPConnection:Disconnect()
+    end
+    timerESPConnection = RunService.Heartbeat:Connect(function()
+        updateTimerESP()
+    end)
+    showCustomNotification("Timer ESP enabled")
+end
+
+local function stopTimerESP()
+    if timerESPConnection then
+        timerESPConnection:Disconnect()
+        timerESPConnection = nil
+    end
+    clearTimerESP()
+    showCustomNotification("Timer ESP disabled")
+end
+
+local function getPlayerHeldItem(targetPlayer)
+    local character = targetPlayer.Character
+    if not character then return "None" end
+    local heldTool = character:FindFirstChildOfClass("Tool")
+    if heldTool then
+        for _, gearName in ipairs(GEAR_ITEMS) do
+            if heldTool.Name == gearName or heldTool.Name:find(gearName) then
+                return gearName
+            end
+        end
+        return heldTool.Name
+    end
+    return "None"
+end
+
+local function createPlayerESPBox(targetPlayer)
+    local character = targetPlayer.Character
+    if not character or not character:FindFirstChild("HumanoidRootPart") then return end
+    for _, child in pairs(character:GetChildren()) do
+        if child:IsA("BillboardGui") and child.Name == "MoonwarePlayerESP" then
+            child:Destroy()
+        end
+        if child:IsA("BoxHandleAdornment") and child.Name == "MoonwarePlayerBox" then
+            child:Destroy()
+        end
+    end
+    local humanoidRootPart = character.HumanoidRootPart
+    local box = Instance.new("BoxHandleAdornment")
+    box.Name = "MoonwarePlayerBox"
+    box.Size = character:GetExtentsSize()
+    box.Adornee = humanoidRootPart
+    box.Color3 = Color3.fromRGB(255, 0, 0)
+    box.Transparency = 0.7
+    box.AlwaysOnTop = true
+    box.ZIndex = 1
+    box.Parent = character
+    local billboardGui = Instance.new("BillboardGui")
+    billboardGui.Name = "MoonwarePlayerESP"
+    billboardGui.Size = UDim2.new(0, 200, 0, 100)
+    billboardGui.StudsOffset = Vector3.new(0, 3, 0)
+    billboardGui.AlwaysOnTop = true
+    billboardGui.Parent = character
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Size = UDim2.new(1, 0, 0.3, 0)
+    nameLabel.Position = UDim2.new(0, 0, 0, 0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = targetPlayer.Name
+    nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    nameLabel.TextSize = 16
+    nameLabel.Font = Enum.Font.GothamBold
+    nameLabel.TextStrokeTransparency = 0.5
+    nameLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    nameLabel.Parent = billboardGui
+    local itemsLabel = Instance.new("TextLabel")
+    itemsLabel.Size = UDim2.new(1, 0, 0.3, 0)
+    itemsLabel.Position = UDim2.new(0, 0, 0.33, 0)
+    itemsLabel.BackgroundTransparency = 1
+    itemsLabel.Text = "Item: Loading..."
+    itemsLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    itemsLabel.TextSize = 14
+    itemsLabel.Font = Enum.Font.Gotham
+    itemsLabel.TextStrokeTransparency = 0.5
+    itemsLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    itemsLabel.Parent = billboardGui
+    local statusLabel = Instance.new("TextLabel")
+    statusLabel.Size = UDim2.new(1, 0, 0.3, 0)
+    statusLabel.Position = UDim2.new(0, 0, 0.66, 0)
+    statusLabel.BackgroundTransparency = 1
+    statusLabel.Text = "Status: Active"
+    statusLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    statusLabel.TextSize = 14
+    statusLabel.Font = Enum.Font.Gotham
+    statusLabel.TextStrokeTransparency = 0.5
+    statusLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    statusLabel.Parent = billboardGui
+    spawn(function()
+        while box.Parent and settings.playerESP do
+            local humanoid = character:FindFirstChild("Humanoid")
+            if humanoid then
+                local isRagdolled = humanoid:GetState() == Enum.HumanoidStateType.FallingDown or humanoid:GetState() == Enum.HumanoidStateType.Ragdoll or humanoid.PlatformStand
+                statusLabel.Text = isRagdolled and "Status: Ragdolled" or "Status: Active"
+                statusLabel.TextColor3 = isRagdolled and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(0, 255, 0)
+            end
+            local heldItem = getPlayerHeldItem(targetPlayer)
+            itemsLabel.Text = "Item: " .. heldItem
+            wait(0.5)
+        end
+    end)
+    table.insert(playerESPBoxes, {box = box, billboard = billboardGui})
+end
+
+local function updatePlayerESP()
+    if not settings.playerESP then return end
+    clearPlayerESP()
+    for _, targetPlayer in pairs(Players:GetPlayers()) do
+        if targetPlayer ~= player and targetPlayer.Character then
+            createPlayerESPBox(targetPlayer)
+        end
+    end
+end
+
+local function startPlayerESP()
+    if playerESPConnection then
+        playerESPConnection:Disconnect()
+    end
+    playerESPConnection = RunService.Heartbeat:Connect(function()
+        updatePlayerESP()
+    end)
+    Players.PlayerAdded:Connect(function(newPlayer)
+        if settings.playerESP then
+            newPlayer.CharacterAdded:Connect(function()
+                wait(1)
+                if settings.playerESP then
+                    createPlayerESPBox(newPlayer)
+                end
+            end)
+        end
+    end)
+    showCustomNotification("Player ESP enabled")
+end
+
+local function stopPlayerESP()
+    if playerESPConnection then
+        playerESPConnection:Disconnect()
+        playerESPConnection = nil
+    end
+    clearPlayerESP()
+    showCustomNotification("Player ESP disabled")
+end
+
+local function createCustomUI()
     local screenGui = Instance.new("ScreenGui")
     screenGui.Name = "MoonwareUI"
     screenGui.Parent = player:WaitForChild("PlayerGui")
     screenGui.ResetOnSpawn = false
+    screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     
     local mainFrame = Instance.new("Frame")
-    mainFrame.Size = UDim2.new(0, 450, 0, 350)
-    mainFrame.Position = UDim2.new(0.5, -225, 0.5, -175)
+    mainFrame.Size = UDim2.new(0, 450, 0, 400)
+    mainFrame.Position = UDim2.new(0.5, -225, 0.5, -200)
     mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
     mainFrame.BorderSizePixel = 0
+    mainFrame.Parent = screenGui
     mainFrame.Active = true
     mainFrame.Draggable = true
-    mainFrame.Parent = screenGui
     
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 12)
-    corner.Parent = mainFrame
+    local mainCorner = Instance.new("UICorner")
+    mainCorner.CornerRadius = UDim.new(0, 12)
+    mainCorner.Parent = mainFrame
     
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(255, 215, 0)
-    stroke.Thickness = 2
-    stroke.Parent = mainFrame
+    local mainStroke = Instance.new("UIStroke")
+    mainStroke.Color = Color3.fromRGB(255, 215, 0)
+    mainStroke.Thickness = 2
+    mainStroke.Parent = mainFrame
     
     local header = Instance.new("Frame")
     header.Size = UDim2.new(1, 0, 0, 50)
@@ -455,25 +1094,29 @@ function createMainUI()
     subtitle.TextXAlignment = Enum.TextXAlignment.Left
     subtitle.Parent = header
     
-    local closeBtn = Instance.new("TextButton")
-    closeBtn.Size = UDim2.new(0, 30, 0, 30)
-    closeBtn.Position = UDim2.new(1, -40, 0, 10)
-    closeBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
-    closeBtn.Text = "X"
-    closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    closeBtn.TextSize = 18
-    closeBtn.Font = Enum.Font.GothamBold
-    closeBtn.Parent = header
+    local closeButton = Instance.new("TextButton")
+    closeButton.Size = UDim2.new(0, 30, 0, 30)
+    closeButton.Position = UDim2.new(1, -40, 0, 10)
+    closeButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    closeButton.Text = "X"
+    closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    closeButton.TextSize = 18
+    closeButton.Font = Enum.Font.GothamBold
+    closeButton.Parent = header
     
-    local closeBtnCorner = Instance.new("UICorner")
-    closeBtnCorner.CornerRadius = UDim.new(0, 6)
-    closeBtnCorner.Parent = closeBtn
+    local closeCorner = Instance.new("UICorner")
+    closeCorner.CornerRadius = UDim.new(0, 6)
+    closeCorner.Parent = closeButton
     
-    closeBtn.MouseButton1Click:Connect(function()
+    closeButton.MouseButton1Click:Connect(function()
         screenGui:Destroy()
-        for _, conn in pairs(connections) do
-            if conn then conn:Disconnect() end
-        end
+        if detectionConnection then detectionConnection:Disconnect() end
+        if timerESPConnection then timerESPConnection:Disconnect() end
+        if playerESPConnection then playerESPConnection:Disconnect() end
+        if noclipConnection then stopNoclipSteal() end
+        if infiniteJumpConnection then stopInfiniteJump() end
+        if webslingerConnection then stopWebslingerAimbot() end
+        if autoBuyConnection then stopAutoBuy() end
     end)
     
     local tabFrame = Instance.new("Frame")
@@ -487,249 +1130,297 @@ function createMainUI()
     tabCorner.CornerRadius = UDim.new(0, 8)
     tabCorner.Parent = tabFrame
     
-    local tabs = {}
-    local contents = {}
-    local tabNames = {"Visuals", "Features", "Autogrind", "Support"}
+    -- Tab buttons
+    local visualsTab = Instance.new("TextButton")
+    visualsTab.Size = UDim2.new(0, 100, 0, 25)
+    visualsTab.Position = UDim2.new(0, 5, 0, 5)
+    visualsTab.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+    visualsTab.Text = "Visuals"
+    visualsTab.TextColor3 = Color3.fromRGB(0, 0, 0)
+    visualsTab.TextSize = 14
+    visualsTab.Font = Enum.Font.GothamBold
+    visualsTab.Parent = tabFrame
     
-    for i, tabName in ipairs(tabNames) do
-        local tab = Instance.new("TextButton")
-        tab.Size = UDim2.new(0, 100, 0, 25)
-        tab.Position = UDim2.new(0, 5 + (i-1) * 105, 0, 5)
-        tab.BackgroundColor3 = i == 1 and Color3.fromRGB(255, 215, 0) or Color3.fromRGB(40, 40, 40)
-        tab.Text = tabName
-        tab.TextColor3 = i == 1 and Color3.fromRGB(0, 0, 0) or Color3.fromRGB(255, 255, 255)
-        tab.TextSize = 14
-        tab.Font = Enum.Font.GothamBold
-        tab.Parent = tabFrame
-        
-        local tabBtnCorner = Instance.new("UICorner")
-        tabBtnCorner.CornerRadius = UDim.new(0, 6)
-        tabBtnCorner.Parent = tab
-        
-        tabs[i] = tab
-        
-        local content = Instance.new("ScrollingFrame")
-        content.Size = UDim2.new(1, -20, 1, -115)
-        content.Position = UDim2.new(0, 10, 0, 105)
-        content.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-        content.BorderSizePixel = 0
-        content.Visible = i == 1
-        content.CanvasSize = UDim2.new(0, 0, 0, 400)
-        content.ScrollBarThickness = 6
-        content.Parent = mainFrame
-        
-        local contentCorner = Instance.new("UICorner")
-        contentCorner.CornerRadius = UDim.new(0, 8)
-        contentCorner.Parent = content
-        
-        contents[i] = content
-    end
+    local visualsCorner = Instance.new("UICorner")
+    visualsCorner.CornerRadius = UDim.new(0, 6)
+    visualsCorner.Parent = visualsTab
     
-    for i, tab in ipairs(tabs) do
-        tab.MouseButton1Click:Connect(function()
-            for j, t in ipairs(tabs) do
-                t.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-                t.TextColor3 = Color3.fromRGB(255, 255, 255)
-                contents[j].Visible = false
-            end
-            tab.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
-            tab.TextColor3 = Color3.fromRGB(0, 0, 0)
-            contents[i].Visible = true
-        end)
-    end
+    local featuresTab = Instance.new("TextButton")
+    featuresTab.Size = UDim2.new(0, 100, 0, 25)
+    featuresTab.Position = UDim2.new(0, 110, 0, 5)
+    featuresTab.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    featuresTab.Text = "Features"
+    featuresTab.TextColor3 = Color3.fromRGB(255, 255, 255)
+    featuresTab.TextSize = 14
+    featuresTab.Font = Enum.Font.GothamBold
+    featuresTab.Parent = tabFrame
     
-    -- VISUALS TAB
-    local visualsContent = contents[1]
+    local featuresCorner = Instance.new("UICorner")
+    featuresCorner.CornerRadius = UDim.new(0, 6)
+    featuresCorner.Parent = featuresTab
     
-    local function createToggle(parent, yPos, labelText, callback)
-        local label = Instance.new("TextLabel")
-        label.Size = UDim2.new(0.7, 0, 0, 25)
-        label.Position = UDim2.new(0, 10, 0, yPos)
-        label.BackgroundTransparency = 1
-        label.Text = labelText
-        label.TextColor3 = Color3.fromRGB(255, 255, 255)
-        label.TextSize = 14
-        label.Font = Enum.Font.GothamBold
-        label.TextXAlignment = Enum.TextXAlignment.Left
-        label.Parent = parent
-        
-        local btn = Instance.new("TextButton")
-        btn.Size = UDim2.new(0, 60, 0, 25)
-        btn.Position = UDim2.new(1, -70, 0, yPos)
-        btn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
-        btn.Text = "OFF"
-        btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        btn.TextSize = 12
-        btn.Font = Enum.Font.GothamBold
-        btn.Parent = parent
-        
-        local btnCorner = Instance.new("UICorner")
-        btnCorner.CornerRadius = UDim.new(0, 6)
-        btnCorner.Parent = btn
-        
-        btn.MouseButton1Click:Connect(function()
-            local state = btn.Text == "OFF"
-            btn.Text = state and "ON" or "OFF"
-            btn.BackgroundColor3 = state and Color3.fromRGB(50, 200, 50) or Color3.fromRGB(200, 50, 50)
-            callback(state)
-        end)
-        
-        return btn
-    end
+    local autogrindTab = Instance.new("TextButton")
+    autogrindTab.Size = UDim2.new(0, 100, 0, 25)
+    autogrindTab.Position = UDim2.new(0, 215, 0, 5)
+    autogrindTab.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    autogrindTab.Text = "Autogrind"
+    autogrindTab.TextColor3 = Color3.fromRGB(255, 255, 255)
+    autogrindTab.TextSize = 14
+    autogrindTab.Font = Enum.Font.GothamBold
+    autogrindTab.Parent = tabFrame
     
-    createToggle(visualsContent, 10, "See best brainrot", function(state)
-        settings.detectBrainrots = state
-        if state then
-            connections.brainrot = RunService.Heartbeat:Connect(function()
-                -- Update brainrot detection
-            end)
-            showNotification("Brainrot detection enabled")
-        else
-            if connections.brainrot then connections.brainrot:Disconnect() end
-            showNotification("Brainrot detection disabled")
-        end
-    end)
+    local autogrindCorner = Instance.new("UICorner")
+    autogrindCorner.CornerRadius = UDim.new(0, 6)
+    autogrindCorner.Parent = autogrindTab
+    
+    local supportTab = Instance.new("TextButton")
+    supportTab.Size = UDim2.new(0, 100, 0, 25)
+    supportTab.Position = UDim2.new(0, 320, 0, 5)
+    supportTab.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    supportTab.Text = "Support"
+    supportTab.TextColor3 = Color3.fromRGB(255, 255, 255)
+    supportTab.TextSize = 14
+    supportTab.Font = Enum.Font.GothamBold
+    supportTab.Parent = tabFrame
+    
+    local supportCorner = Instance.new("UICorner")
+    supportCorner.CornerRadius = UDim.new(0, 6)
+    supportCorner.Parent = supportTab
+    
+    -- VISUALS FRAME
+    local visualsFrame = Instance.new("Frame")
+    visualsFrame.Size = UDim2.new(1, -20, 0, 285)
+    visualsFrame.Position = UDim2.new(0, 10, 0, 105)
+    visualsFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    visualsFrame.BorderSizePixel = 0
+    visualsFrame.Parent = mainFrame
+    visualsFrame.Visible = true
+    
+    local visualsFrameCorner = Instance.new("UICorner")
+    visualsFrameCorner.CornerRadius = UDim.new(0, 8)
+    visualsFrameCorner.Parent = visualsFrame
+    
+    local brainrotToggleLabel = Instance.new("TextLabel")
+    brainrotToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    brainrotToggleLabel.Position = UDim2.new(0, 10, 0, 10)
+    brainrotToggleLabel.BackgroundTransparency = 1
+    brainrotToggleLabel.Text = "See best brainrot"
+    brainrotToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    brainrotToggleLabel.TextSize = 14
+    brainrotToggleLabel.Font = Enum.Font.GothamBold
+    brainrotToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    brainrotToggleLabel.Parent = visualsFrame
+    
+    local brainrotToggleButton = Instance.new("TextButton")
+    brainrotToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    brainrotToggleButton.Position = UDim2.new(1, -70, 0, 10)
+    brainrotToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    brainrotToggleButton.Text = "OFF"
+    brainrotToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    brainrotToggleButton.TextSize = 12
+    brainrotToggleButton.Font = Enum.Font.GothamBold
+    brainrotToggleButton.Parent = visualsFrame
+    
+    local brainrotToggleCorner = Instance.new("UICorner")
+    brainrotToggleCorner.CornerRadius = UDim.new(0, 6)
+    brainrotToggleCorner.Parent = brainrotToggleButton
     
     brainrotDisplayFrame = Instance.new("Frame")
     brainrotDisplayFrame.Size = UDim2.new(1, -20, 0, 60)
     brainrotDisplayFrame.Position = UDim2.new(0, 10, 0, 40)
     brainrotDisplayFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
     brainrotDisplayFrame.BorderSizePixel = 0
-    brainrotDisplayFrame.Parent = visualsContent
+    brainrotDisplayFrame.Parent = visualsFrame
     
     local displayCorner = Instance.new("UICorner")
     displayCorner.CornerRadius = UDim.new(0, 6)
     displayCorner.Parent = brainrotDisplayFrame
     
-    local displayLabel = Instance.new("TextLabel")
-    displayLabel.Size = UDim2.new(1, -10, 1, -10)
-    displayLabel.Position = UDim2.new(0, 5, 0, 5)
-    displayLabel.BackgroundTransparency = 1
-    displayLabel.Text = "Detection disabled"
-    displayLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
-    displayLabel.TextSize = 14
-    displayLabel.Font = Enum.Font.GothamBold
-    displayLabel.Parent = brainrotDisplayFrame
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Name = "NameLabel"
+    nameLabel.Size = UDim2.new(1, -10, 0, 20)
+    nameLabel.Position = UDim2.new(0, 5, 0, 5)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = "Detection disabled"
+    nameLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+    nameLabel.TextSize = 14
+    nameLabel.Font = Enum.Font.GothamBold
+    nameLabel.Parent = brainrotDisplayFrame
     
-    createToggle(visualsContent, 110, "Timer ESP", function(state)
-        settings.timerESP = state
-        if state then
-            connections.timerESP = RunService.Heartbeat:Connect(function()
-                -- Update timer ESP
-            end)
-            showNotification("Timer ESP enabled")
-        else
-            if connections.timerESP then connections.timerESP:Disconnect() end
-            showNotification("Timer ESP disabled")
-        end
-    end)
+    local earningLabel = Instance.new("TextLabel")
+    earningLabel.Name = "EarningLabel"
+    earningLabel.Size = UDim2.new(1, -10, 0, 18)
+    earningLabel.Position = UDim2.new(0, 5, 0, 25)
+    earningLabel.BackgroundTransparency = 1
+    earningLabel.Text = ""
+    earningLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+    earningLabel.TextSize = 16
+    earningLabel.Font = Enum.Font.GothamBold
+    earningLabel.Parent = brainrotDisplayFrame
     
-    createToggle(visualsContent, 150, "Player ESP", function(state)
-        settings.playerESP = state
-        if state then
-            connections.playerESP = RunService.Heartbeat:Connect(function()
-                -- Update player ESP
-            end)
-            showNotification("Player ESP enabled")
-        else
-            if connections.playerESP then connections.playerESP:Disconnect() end
-            showNotification("Player ESP disabled")
-        end
-    end)
+    local rarityLabel = Instance.new("TextLabel")
+    rarityLabel.Name = "RarityLabel"
+    rarityLabel.Size = UDim2.new(1, -10, 0, 15)
+    rarityLabel.Position = UDim2.new(0, 5, 0, 43)
+    rarityLabel.BackgroundTransparency = 1
+    rarityLabel.Text = ""
+    rarityLabel.TextSize = 12
+    rarityLabel.Font = Enum.Font.GothamBold
+    rarityLabel.Parent = brainrotDisplayFrame
     
-    -- FEATURES TAB
-    local featuresContent = contents[2]
+    local timerESPToggleLabel = Instance.new("TextLabel")
+    timerESPToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    timerESPToggleLabel.Position = UDim2.new(0, 10, 0, 110)
+    timerESPToggleLabel.BackgroundTransparency = 1
+    timerESPToggleLabel.Text = "Timer ESP"
+    timerESPToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    timerESPToggleLabel.TextSize = 14
+    timerESPToggleLabel.Font = Enum.Font.GothamBold
+    timerESPToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    timerESPToggleLabel.Parent = visualsFrame
     
-    createToggle(featuresContent, 10, "Noclip Steal", function(state)
-        settings.noclipSteal = state
-        if state then
-            local char = player.Character
-            if char and char:FindFirstChild("HumanoidRootPart") then
-                noclipPlatform = Instance.new("Part")
-                noclipPlatform.Size = Vector3.new(8, 0.5, 8)
-                noclipPlatform.Position = char.HumanoidRootPart.Position - Vector3.new(0, 3.5, 0)
-                noclipPlatform.Anchored = true
-                noclipPlatform.CanCollide = true
-                noclipPlatform.Material = Enum.Material.ForceField
-                noclipPlatform.Color = Color3.fromRGB(255, 140, 0)
-                noclipPlatform.Transparency = 0.4
-                noclipPlatform.Parent = Workspace
-                
-                connections.noclip = RunService.Heartbeat:Connect(function()
-                    if char and char:FindFirstChild("HumanoidRootPart") and noclipPlatform then
-                        local targetPos = char.HumanoidRootPart.Position - Vector3.new(0, 3.5, 0)
-                        noclipPlatform.Position = noclipPlatform.Position:Lerp(targetPos, 0.3)
-                        char.HumanoidRootPart.Velocity = char.HumanoidRootPart.Velocity + Vector3.new(0, 5, 0)
-                    end
-                end)
-            end
-            showNotification("Noclip Steal enabled")
-        else
-            if connections.noclip then connections.noclip:Disconnect() end
-            if noclipPlatform then noclipPlatform:Destroy() noclipPlatform = nil end
-            showNotification("Noclip Steal disabled")
-        end
-    end)
+    local timerESPToggleButton = Instance.new("TextButton")
+    timerESPToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    timerESPToggleButton.Position = UDim2.new(1, -70, 0, 110)
+    timerESPToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    timerESPToggleButton.Text = "OFF"
+    timerESPToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    timerESPToggleButton.TextSize = 12
+    timerESPToggleButton.Font = Enum.Font.GothamBold
+    timerESPToggleButton.Parent = visualsFrame
     
-    createToggle(featuresContent, 50, "Infinite Jump + Godmode", function(state)
-        settings.infiniteJump = state
-        if state then
-            connections.infiniteJump = UserInputService.JumpRequest:Connect(function()
-                local char = player.Character
-                if char and char:FindFirstChild("Humanoid") then
-                    char.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-                end
-            end)
-            showNotification("Infinite Jump enabled")
-        else
-            if connections.infiniteJump then connections.infiniteJump:Disconnect() end
-            showNotification("Infinite Jump disabled")
-        end
-    end)
+    local timerESPToggleCorner = Instance.new("UICorner")
+    timerESPToggleCorner.CornerRadius = UDim.new(0, 6)
+    timerESPToggleCorner.Parent = timerESPToggleButton
     
-    createToggle(featuresContent, 90, "Webslinger Aimbot", function(state)
-        settings.webslingerAimbot = state
-        if state then
-            connections.aimbot = UserInputService.InputBegan:Connect(function(input)
-                if input.UserInputType == Enum.UserInputType.MouseButton1 then
-                    local char = player.Character
-                    if not char then return end
-                    
-                    local tool = char:FindFirstChild("Web Slinger")
-                    if not tool then return end
-                    
-                    local nearestPlayer = nil
-                    local nearestDistance = math.huge
-                    
-                    for _, p in pairs(Players:GetPlayers()) do
-                        if p ~= player and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
-                            local distance = (char.HumanoidRootPart.Position - p.Character.HumanoidRootPart.Position).Magnitude
-                            if distance < nearestDistance then
-                                nearestDistance = distance
-                                nearestPlayer = p
-                            end
-                        end
-                    end
-                    
-                    if nearestPlayer and nearestPlayer.Character then
-                        -- Aim at nearest player
-                        local target = nearestPlayer.Character.HumanoidRootPart.Position
-                        char.HumanoidRootPart.CFrame = CFrame.new(char.HumanoidRootPart.Position, target)
-                    end
-                end
-            end)
-            showNotification("Webslinger Aimbot enabled")
-        else
-            if connections.aimbot then connections.aimbot:Disconnect() end
-            showNotification("Webslinger Aimbot disabled")
-        end
-    end)
+    local playerESPToggleLabel = Instance.new("TextLabel")
+    playerESPToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    playerESPToggleLabel.Position = UDim2.new(0, 10, 0, 150)
+    playerESPToggleLabel.BackgroundTransparency = 1
+    playerESPToggleLabel.Text = "Player ESP"
+    playerESPToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    playerESPToggleLabel.TextSize = 14
+    playerESPToggleLabel.Font = Enum.Font.GothamBold
+    playerESPToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    playerESPToggleLabel.Parent = visualsFrame
     
-    -- AUTOGRIND TAB
-    local autogrindContent = contents[3]
+    local playerESPToggleButton = Instance.new("TextButton")
+    playerESPToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    playerESPToggleButton.Position = UDim2.new(1, -70, 0, 150)
+    playerESPToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    playerESPToggleButton.Text = "OFF"
+    playerESPToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    playerESPToggleButton.TextSize = 12
+    playerESPToggleButton.Font = Enum.Font.GothamBold
+    playerESPToggleButton.Parent = visualsFrame
+    
+    local playerESPToggleCorner = Instance.new("UICorner")
+    playerESPToggleCorner.CornerRadius = UDim.new(0, 6)
+    playerESPToggleCorner.Parent = playerESPToggleButton
+    
+    -- FEATURES FRAME
+    local featuresFrame = Instance.new("Frame")
+    featuresFrame.Size = UDim2.new(1, -20, 0, 285)
+    featuresFrame.Position = UDim2.new(0, 10, 0, 105)
+    featuresFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    featuresFrame.BorderSizePixel = 0
+    featuresFrame.Parent = mainFrame
+    featuresFrame.Visible = false
+    
+    local featuresFrameCorner = Instance.new("UICorner")
+    featuresFrameCorner.CornerRadius = UDim.new(0, 8)
+    featuresFrameCorner.Parent = featuresFrame
+    
+    local noclipToggleLabel = Instance.new("TextLabel")
+    noclipToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    noclipToggleLabel.Position = UDim2.new(0, 10, 0, 10)
+    noclipToggleLabel.BackgroundTransparency = 1
+    noclipToggleLabel.Text = "Noclip Steal"
+    noclipToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    noclipToggleLabel.TextSize = 14
+    noclipToggleLabel.Font = Enum.Font.GothamBold
+    noclipToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    noclipToggleLabel.Parent = featuresFrame
+    
+    local noclipToggleButton = Instance.new("TextButton")
+    noclipToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    noclipToggleButton.Position = UDim2.new(1, -70, 0, 10)
+    noclipToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    noclipToggleButton.Text = "OFF"
+    noclipToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    noclipToggleButton.TextSize = 12
+    noclipToggleButton.Font = Enum.Font.GothamBold
+    noclipToggleButton.Parent = featuresFrame
+    
+    local noclipToggleCorner = Instance.new("UICorner")
+    noclipToggleCorner.CornerRadius = UDim.new(0, 6)
+    noclipToggleCorner.Parent = noclipToggleButton
+    
+    local infiniteJumpToggleLabel = Instance.new("TextLabel")
+    infiniteJumpToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    infiniteJumpToggleLabel.Position = UDim2.new(0, 10, 0, 50)
+    infiniteJumpToggleLabel.BackgroundTransparency = 1
+    infiniteJumpToggleLabel.Text = "Infinite Jump + Godmode"
+    infiniteJumpToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    infiniteJumpToggleLabel.TextSize = 14
+    infiniteJumpToggleLabel.Font = Enum.Font.GothamBold
+    infiniteJumpToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    infiniteJumpToggleLabel.Parent = featuresFrame
+    
+    local infiniteJumpToggleButton = Instance.new("TextButton")
+    infiniteJumpToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    infiniteJumpToggleButton.Position = UDim2.new(1, -70, 0, 50)
+    infiniteJumpToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    infiniteJumpToggleButton.Text = "OFF"
+    infiniteJumpToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    infiniteJumpToggleButton.TextSize = 12
+    infiniteJumpToggleButton.Font = Enum.Font.GothamBold
+    infiniteJumpToggleButton.Parent = featuresFrame
+    
+    local infiniteJumpToggleCorner = Instance.new("UICorner")
+    infiniteJumpToggleCorner.CornerRadius = UDim.new(0, 6)
+    infiniteJumpToggleCorner.Parent = infiniteJumpToggleButton
+    
+    local webslingerToggleLabel = Instance.new("TextLabel")
+    webslingerToggleLabel.Size = UDim2.new(0.7, 0, 0, 25)
+    webslingerToggleLabel.Position = UDim2.new(0, 10, 0, 90)
+    webslingerToggleLabel.BackgroundTransparency = 1
+    webslingerToggleLabel.Text = "Web Slinger Aimbot"
+    webslingerToggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    webslingerToggleLabel.TextSize = 14
+    webslingerToggleLabel.Font = Enum.Font.GothamBold
+    webslingerToggleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    webslingerToggleLabel.Parent = featuresFrame
+    
+    local webslingerToggleButton = Instance.new("TextButton")
+    webslingerToggleButton.Size = UDim2.new(0, 60, 0, 25)
+    webslingerToggleButton.Position = UDim2.new(1, -70, 0, 90)
+    webslingerToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    webslingerToggleButton.Text = "OFF"
+    webslingerToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    webslingerToggleButton.TextSize = 12
+    webslingerToggleButton.Font = Enum.Font.GothamBold
+    webslingerToggleButton.Parent = featuresFrame
+    
+    local webslingerToggleCorner = Instance.new("UICorner")
+    webslingerToggleCorner.CornerRadius = UDim.new(0, 6)
+    webslingerToggleCorner.Parent = webslingerToggleButton
+
+-- AUTOGRIND FRAME
+    local autogrindFrame = Instance.new("Frame")
+    autogrindFrame.Size = UDim2.new(1, -20, 0, 285)
+    autogrindFrame.Position = UDim2.new(0, 10, 0, 105)
+    autogrindFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    autogrindFrame.BorderSizePixel = 0
+    autogrindFrame.Parent = mainFrame
+    autogrindFrame.Visible = false
+    
+    local autogrindFrameCorner = Instance.new("UICorner")
+    autogrindFrameCorner.CornerRadius = UDim.new(0, 8)
+    autogrindFrameCorner.Parent = autogrindFrame
     
     local dropdownLabel = Instance.new("TextLabel")
-    dropdownLabel.Size = UDim2.new(1, -20, 0, 25)
+    dropdownLabel.Size = UDim2.new(1, -20, 0, 20)
     dropdownLabel.Position = UDim2.new(0, 10, 0, 10)
     dropdownLabel.BackgroundTransparency = 1
     dropdownLabel.Text = "What to autobuy?"
@@ -737,129 +1428,121 @@ function createMainUI()
     dropdownLabel.TextSize = 14
     dropdownLabel.Font = Enum.Font.GothamBold
     dropdownLabel.TextXAlignment = Enum.TextXAlignment.Left
-    dropdownLabel.Parent = autogrindContent
+    dropdownLabel.Parent = autogrindFrame
     
-    local dropdownBtn = Instance.new("TextButton")
-    dropdownBtn.Size = UDim2.new(1, -20, 0, 35)
-    dropdownBtn.Position = UDim2.new(0, 10, 0, 40)
-    dropdownBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-    dropdownBtn.Text = "Select Brainrot ▼"
-    dropdownBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    dropdownBtn.TextSize = 13
-    dropdownBtn.Font = Enum.Font.Gotham
-    dropdownBtn.Parent = autogrindContent
+    local dropdownButton = Instance.new("TextButton")
+    dropdownButton.Size = UDim2.new(1, -20, 0, 35)
+    dropdownButton.Position = UDim2.new(0, 10, 0, 35)
+    dropdownButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+    dropdownButton.Text = settings.selectedBrainrot
+    dropdownButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    dropdownButton.TextSize = 13
+    dropdownButton.Font = Enum.Font.Gotham
+    dropdownButton.TextXAlignment = Enum.TextXAlignment.Left
+    dropdownButton.Parent = autogrindFrame
     
     local dropdownCorner = Instance.new("UICorner")
     dropdownCorner.CornerRadius = UDim.new(0, 6)
-    dropdownCorner.Parent = dropdownBtn
+    dropdownCorner.Parent = dropdownButton
+    
+    local dropdownArrow = Instance.new("TextLabel")
+    dropdownArrow.Size = UDim2.new(0, 30, 1, 0)
+    dropdownArrow.Position = UDim2.new(1, -30, 0, 0)
+    dropdownArrow.BackgroundTransparency = 1
+    dropdownArrow.Text = "▼"
+    dropdownArrow.TextColor3 = Color3.fromRGB(255, 255, 255)
+    dropdownArrow.TextSize = 14
+    dropdownArrow.Font = Enum.Font.GothamBold
+    dropdownArrow.Parent = dropdownButton
     
     local dropdownList = Instance.new("ScrollingFrame")
-    dropdownList.Size = UDim2.new(1, -20, 0, 150)
-    dropdownList.Position = UDim2.new(0, 10, 0, 80)
+    dropdownList.Size = UDim2.new(1, -20, 0, 180)
+    dropdownList.Position = UDim2.new(0, 10, 0, 75)
     dropdownList.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
     dropdownList.BorderSizePixel = 0
     dropdownList.Visible = false
-    dropdownList.CanvasSize = UDim2.new(0, 0, 0, 0)
-    dropdownList.ScrollBarThickness = 4
-    dropdownList.Parent = autogrindContent
+    dropdownList.ScrollBarThickness = 6
+    dropdownList.Parent = autogrindFrame
     
     local dropdownListCorner = Instance.new("UICorner")
     dropdownListCorner.CornerRadius = UDim.new(0, 6)
     dropdownListCorner.Parent = dropdownList
     
+    local dropdownListLayout = Instance.new("UIListLayout")
+    dropdownListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    dropdownListLayout.Padding = UDim.new(0, 2)
+    dropdownListLayout.Parent = dropdownList
+    
+    -- Create brainrot list items
     local brainrotNames = {}
     for name, _ in pairs(BRAINROT_DATABASE) do
         table.insert(brainrotNames, name)
     end
     table.sort(brainrotNames)
     
-    dropdownList.CanvasSize = UDim2.new(0, 0, 0, #brainrotNames * 30)
-    
-    for i, name in ipairs(brainrotNames) do
-        local option = Instance.new("TextButton")
-        option.Size = UDim2.new(1, -10, 0, 28)
-        option.Position = UDim2.new(0, 5, 0, (i-1) * 30)
-        option.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-        option.Text = name
-        option.TextColor3 = Color3.fromRGB(255, 255, 255)
-        option.TextSize = 11
-        option.Font = Enum.Font.Gotham
-        option.TextXAlignment = Enum.TextXAlignment.Left
-        option.Parent = dropdownList
+    for _, brainrotName in ipairs(brainrotNames) do
+        local item = Instance.new("TextButton")
+        item.Size = UDim2.new(1, -10, 0, 30)
+        item.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        item.Text = brainrotName
+        item.TextColor3 = Color3.fromRGB(255, 255, 255)
+        item.TextSize = 12
+        item.Font = Enum.Font.Gotham
+        item.TextXAlignment = Enum.TextXAlignment.Left
+        item.Parent = dropdownList
         
-        local optionCorner = Instance.new("UICorner")
-        optionCorner.CornerRadius = UDim.new(0, 4)
-        optionCorner.Parent = option
+        local itemCorner = Instance.new("UICorner")
+        itemCorner.CornerRadius = UDim.new(0, 4)
+        itemCorner.Parent = item
         
-        option.MouseButton1Click:Connect(function()
-            settings.selectedBrainrot = name
-            dropdownBtn.Text = name .. " ▼"
+        local itemPadding = Instance.new("UIPadding")
+        itemPadding.PaddingLeft = UDim.new(0, 10)
+        itemPadding.Parent = item
+        
+        item.MouseButton1Click:Connect(function()
+            settings.selectedBrainrot = brainrotName
+            dropdownButton.Text = brainrotName
             dropdownList.Visible = false
+            dropdownArrow.Text = "▼"
         end)
     end
     
-    dropdownBtn.MouseButton1Click:Connect(function()
+    dropdownList.CanvasSize = UDim2.new(0, 0, 0, dropdownListLayout.AbsoluteContentSize.Y)
+    dropdownListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+        dropdownList.CanvasSize = UDim2.new(0, 0, 0, dropdownListLayout.AbsoluteContentSize.Y)
+    end)
+    
+    dropdownButton.MouseButton1Click:Connect(function()
         dropdownList.Visible = not dropdownList.Visible
+        dropdownArrow.Text = dropdownList.Visible and "▲" or "▼"
     end)
     
-    local startAutogrindBtn = Instance.new("TextButton")
-    startAutogrindBtn.Size = UDim2.new(1, -20, 0, 40)
-    startAutogrindBtn.Position = UDim2.new(0, 10, 0, 240)
-    startAutogrindBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
-    startAutogrindBtn.Text = "Start Autogrind"
-    startAutogrindBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    startAutogrindBtn.TextSize = 14
-    startAutogrindBtn.Font = Enum.Font.GothamBold
-    startAutogrindBtn.Parent = autogrindContent
+    local autoBuyButton = Instance.new("TextButton")
+    autoBuyButton.Size = UDim2.new(1, -20, 0, 40)
+    autoBuyButton.Position = UDim2.new(0, 10, 0, 260)
+    autoBuyButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    autoBuyButton.Text = "Start AutoBuy"
+    autoBuyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    autoBuyButton.TextSize = 14
+    autoBuyButton.Font = Enum.Font.GothamBold
+    autoBuyButton.Parent = autogrindFrame
     
-    local autogrindBtnCorner = Instance.new("UICorner")
-    autogrindBtnCorner.CornerRadius = UDim.new(0, 8)
-    autogrindBtnCorner.Parent = startAutogrindBtn
+    local autoBuyButtonCorner = Instance.new("UICorner")
+    autoBuyButtonCorner.CornerRadius = UDim.new(0, 6)
+    autoBuyButtonCorner.Parent = autoBuyButton
     
-    startAutogrindBtn.MouseButton1Click:Connect(function()
-        settings.autogrind = not settings.autogrind
-        if settings.autogrind then
-            if settings.selectedBrainrot == "None" or settings.selectedBrainrot == "Select Brainrot ▼" then
-                showNotification("Please select a brainrot first!")
-                settings.autogrind = false
-                return
-            end
-            
-            startAutogrindBtn.Text = "Stop Autogrind"
-            startAutogrindBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
-            
-            connections.autogrind = RunService.Heartbeat:Connect(function()
-                local brainrotModel = findBrainrotModel(settings.selectedBrainrot)
-                if brainrotModel then
-                    local targetPos = getBrainrotPosition(brainrotModel)
-                    if targetPos then
-                        local char = player.Character
-                        if char and char:FindFirstChild("HumanoidRootPart") then
-                            if autogrindTween then autogrindTween:Cancel() end
-                            
-                            local distance = (char.HumanoidRootPart.Position - targetPos).Magnitude
-                            local duration = distance / 50
-                            
-                            autogrindTween = TweenService:Create(char.HumanoidRootPart, TweenInfo.new(duration, Enum.EasingStyle.Linear), {
-                                CFrame = CFrame.new(targetPos + Vector3.new(0, 3, 0))
-                            })
-                            autogrindTween:Play()
-                        end
-                    end
-                end
-            end)
-            showNotification("Autogrind started for " .. settings.selectedBrainrot)
-        else
-            startAutogrindBtn.Text = "Start Autogrind"
-            startAutogrindBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
-            if connections.autogrind then connections.autogrind:Disconnect() end
-            if autogrindTween then autogrindTween:Cancel() end
-            showNotification("Autogrind stopped")
-        end
-    end)
+    -- SUPPORT FRAME
+    local supportFrame = Instance.new("Frame")
+    supportFrame.Size = UDim2.new(1, -20, 0, 285)
+    supportFrame.Position = UDim2.new(0, 10, 0, 105)
+    supportFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    supportFrame.BorderSizePixel = 0
+    supportFrame.Parent = mainFrame
+    supportFrame.Visible = false
     
-    -- SUPPORT TAB
-    local supportContent = contents[4]
+    local supportFrameCorner = Instance.new("UICorner")
+    supportFrameCorner.CornerRadius = UDim.new(0, 8)
+    supportFrameCorner.Parent = supportFrame
     
     local supportTitle = Instance.new("TextLabel")
     supportTitle.Size = UDim2.new(1, -20, 0, 30)
@@ -869,43 +1552,185 @@ function createMainUI()
     supportTitle.TextColor3 = Color3.fromRGB(255, 215, 0)
     supportTitle.TextSize = 18
     supportTitle.Font = Enum.Font.GothamBold
-    supportTitle.Parent = supportContent
+    supportTitle.Parent = supportFrame
     
     local supportText = Instance.new("TextLabel")
     supportText.Size = UDim2.new(1, -20, 0, 60)
     supportText.Position = UDim2.new(0, 10, 0, 50)
     supportText.BackgroundTransparency = 1
-    supportText.Text = "Join our Discord community to get updates, report bugs, and chat with other users!"
+    supportText.Text = "Join our Discord community to get updates, report bugs, and chat with other users"
     supportText.TextColor3 = Color3.fromRGB(200, 200, 200)
     supportText.TextSize = 14
     supportText.Font = Enum.Font.Gotham
     supportText.TextWrapped = true
     supportText.TextXAlignment = Enum.TextXAlignment.Left
     supportText.TextYAlignment = Enum.TextYAlignment.Top
-    supportText.Parent = supportContent
+    supportText.Parent = supportFrame
     
-    local discordBtn = Instance.new("TextButton")
-    discordBtn.Size = UDim2.new(0, 200, 0, 40)
-    discordBtn.Position = UDim2.new(0.5, -100, 0, 120)
-    discordBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
-    discordBtn.Text = "Copy Discord Link"
-    discordBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    discordBtn.TextSize = 14
-    discordBtn.Font = Enum.Font.GothamBold
-    discordBtn.Parent = supportContent
+    local discordButton = Instance.new("TextButton")
+    discordButton.Size = UDim2.new(0, 200, 0, 40)
+    discordButton.Position = UDim2.new(0.5, -100, 0, 120)
+    discordButton.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+    discordButton.Text = "Copy Discord Link"
+    discordButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    discordButton.TextSize = 14
+    discordButton.Font = Enum.Font.GothamBold
+    discordButton.Parent = supportFrame
     
     local discordCorner = Instance.new("UICorner")
     discordCorner.CornerRadius = UDim.new(0, 8)
-    discordCorner.Parent = discordBtn
+    discordCorner.Parent = discordButton
     
-    discordBtn.MouseButton1Click:Connect(function()
-        if setclipboard then
-            setclipboard("https://discord.gg/4J6Dyp9T7g")
-            showNotification("Discord link copied!")
+    -- TAB SWITCHING LOGIC
+    local function switchTab(tabName)
+        visualsFrame.Visible = false
+        featuresFrame.Visible = false
+        autogrindFrame.Visible = false
+        supportFrame.Visible = false
+        
+        visualsTab.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        visualsTab.TextColor3 = Color3.fromRGB(255, 255, 255)
+        featuresTab.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        featuresTab.TextColor3 = Color3.fromRGB(255, 255, 255)
+        autogrindTab.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        autogrindTab.TextColor3 = Color3.fromRGB(255, 255, 255)
+        supportTab.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        supportTab.TextColor3 = Color3.fromRGB(255, 255, 255)
+        
+        if tabName == "Visuals" then
+            visualsFrame.Visible = true
+            visualsTab.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+            visualsTab.TextColor3 = Color3.fromRGB(0, 0, 0)
+        elseif tabName == "Features" then
+            featuresFrame.Visible = true
+            featuresTab.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+            featuresTab.TextColor3 = Color3.fromRGB(0, 0, 0)
+        elseif tabName == "Autogrind" then
+            autogrindFrame.Visible = true
+            autogrindTab.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+            autogrindTab.TextColor3 = Color3.fromRGB(0, 0, 0)
+        elseif tabName == "Support" then
+            supportFrame.Visible = true
+            supportTab.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+            supportTab.TextColor3 = Color3.fromRGB(0, 0, 0)
+        end
+    end
+    
+    visualsTab.MouseButton1Click:Connect(function()
+        switchTab("Visuals")
+    end)
+    
+    featuresTab.MouseButton1Click:Connect(function()
+        switchTab("Features")
+    end)
+    
+    autogrindTab.MouseButton1Click:Connect(function()
+        switchTab("Autogrind")
+    end)
+    
+    supportTab.MouseButton1Click:Connect(function()
+        switchTab("Support")
+    end)
+    
+    -- BUTTON CONNECTIONS
+    brainrotToggleButton.MouseButton1Click:Connect(function()
+        settings.detectBrainrots = not settings.detectBrainrots
+        if settings.detectBrainrots then
+            brainrotToggleButton.Text = "ON"
+            brainrotToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startBrainrotDetection()
+        else
+            brainrotToggleButton.Text = "OFF"
+            brainrotToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopBrainrotDetection()
         end
     end)
     
-    showNotification("Moonware loaded successfully!")
+    timerESPToggleButton.MouseButton1Click:Connect(function()
+        settings.timerESP = not settings.timerESP
+        if settings.timerESP then
+            timerESPToggleButton.Text = "ON"
+            timerESPToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startTimerESP()
+        else
+            timerESPToggleButton.Text = "OFF"
+            timerESPToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopTimerESP()
+        end
+    end)
+    
+    playerESPToggleButton.MouseButton1Click:Connect(function()
+        settings.playerESP = not settings.playerESP
+        if settings.playerESP then
+            playerESPToggleButton.Text = "ON"
+            playerESPToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startPlayerESP()
+        else
+            playerESPToggleButton.Text = "OFF"
+            playerESPToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopPlayerESP()
+        end
+    end)
+    
+    noclipToggleButton.MouseButton1Click:Connect(function()
+        settings.noclipSteal = not settings.noclipSteal
+        if settings.noclipSteal then
+            noclipToggleButton.Text = "ON"
+            noclipToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startNoclipSteal()
+        else
+            noclipToggleButton.Text = "OFF"
+            noclipToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopNoclipSteal()
+        end
+    end)
+    
+    infiniteJumpToggleButton.MouseButton1Click:Connect(function()
+        settings.infiniteJump = not settings.infiniteJump
+        if settings.infiniteJump then
+            infiniteJumpToggleButton.Text = "ON"
+            infiniteJumpToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startInfiniteJump()
+        else
+            infiniteJumpToggleButton.Text = "OFF"
+            infiniteJumpToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopInfiniteJump()
+        end
+    end)
+    
+    webslingerToggleButton.MouseButton1Click:Connect(function()
+        settings.webslingerAimbot = not settings.webslingerAimbot
+        if settings.webslingerAimbot then
+            webslingerToggleButton.Text = "ON"
+            webslingerToggleButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startWebslingerAimbot()
+        else
+            webslingerToggleButton.Text = "OFF"
+            webslingerToggleButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopWebslingerAimbot()
+        end
+    end)
+    
+    autoBuyButton.MouseButton1Click:Connect(function()
+        settings.autoBuy = not settings.autoBuy
+        if settings.autoBuy then
+            autoBuyButton.Text = "Stop AutoBuy"
+            autoBuyButton.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+            startAutoBuy()
+        else
+            autoBuyButton.Text = "Start AutoBuy"
+            autoBuyButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+            stopAutoBuy()
+        end
+    end)
+    
+    discordButton.MouseButton1Click:Connect(function()
+        setclipboard("https://discord.gg/PNR79WNNe")
+        showCustomNotification("Discord link copied to clipboard")
+    end)
+    
+    showCustomNotification("Moonware loaded successfully")
 end
 
-createKeySystem()
+-- Initialize the UI
+createCustomUI()
